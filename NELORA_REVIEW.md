@@ -68,7 +68,7 @@ decode_loraphy − loraphy_orig  theirs     +3.06 [+2.20, +3.67]
 ---
 
 ⚠️ **6차 검토 요약 (2026-09-23).** 그들 baseline 이 **원본 LoRaPHY 의 포팅**이라고 스스로
-밝히므로, 원본(Xia et al., ACM TOSN 2022)을 옮겨 같은 held-out·같은 잡음 규약에서
+밝히므로, 원본(Xu et al., ACM TOSN 2022)을 옮겨 같은 held-out·같은 잡음 규약에서
 돌렸습니다 (`NELORA.md` §5-12, `verification/loraphy_orig.py`).
 
 | | 10% SER | 부트스트랩 1000복제 |

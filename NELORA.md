@@ -52,7 +52,7 @@
 | 주장 | 결과 |
 |---|---|
 | **NELoRa 의 기준 복조기는 de-chirp 앞의 대역제한을 건너뛴다** | **확정.** SF7 에서 +3.32 dB (held-out, §5-4). **SF7~10 에서 +3.50~+4.14** (as-run, §7 — U=10 기준, U=100 이면 ~0.25 dB 낮다) |
-| **그 baseline 은 원본 LoRaPHY 의 완전한 이식인가** | **아니다.** 그들 README 가 출처로 밝힌 LoRaPHY(Xia et al. TOSN'22)에는 de-chirp 앞에 `lowpass(bw/2)` → `resample(2·BW)` 두 줄이 있고 포팅본에 **없다**. 되살리면 **+3.02 dB [+2.49, +3.65]** 가 돌아오고, 남은 차이는 표준 RX 와 구별되지 않는다 (§5-12) |
+| **그 baseline 은 원본 LoRaPHY 의 완전한 이식인가** | **아니다.** 그들 README 가 출처로 밝힌 LoRaPHY(Xu et al. TOSN'22)에는 de-chirp 앞에 `lowpass(bw/2)` → `resample(2·BW)` 두 줄이 있고 포팅본에 **없다**. 되살리면 **+3.02 dB [+2.49, +3.65]** 가 돌아오고, 남은 차이는 표준 RX 와 구별되지 않는다 (§5-12) |
 | 그 손실의 내역 | **대역제한 생략 3.29 dB + 제로패딩 U=100 0.60 dB** (§5-1) |
 | 그 격차가 정말 대역 밖 잡음인가 | **대부분 설명된다.** 모두에게 대역제한 입력을 주면 **+3.33 → +0.28 dB [−0.14, +0.70]**. 0 과 구별되지 않지만 **잔차 ≤0.7 dB 와도 양립**한다 (§5-10) |
 | 대역제한 + DNN 이 대역제한 단독을 넘는가 | **못 넘는다.** 대역제한 입력 DNN 은 표준 RX 에 0.82 dB **[+0.28, +1.44]**, 자기 baseline 에 0.53 dB **[+0.10, +1.05]** 못 미친다 — **둘 다 유의** (§5-11) |
@@ -151,7 +151,7 @@ de-chirp 앞에 아무 필터도 없다. 1 MHz 전대역의 잡음이 그대로 
 
 **이것을 "약한 baseline" 이 아니라 "기준점의 불완전한 구현" 이라고 쓸 수 있다** —
 그들 README 의 "Differences from the original code" 6번이 자기 baseline 의 출처를
-**LoRaPHY (Xia et al., ACM TOSN 2022)** 구현의 포팅이라고 스스로 밝히는데, 원본에는
+**LoRaPHY (Xu et al., ACM TOSN 2022)** 구현의 포팅이라고 스스로 밝히는데, 원본에는
 de-chirp 앞에 두 줄이 더 있다:
 
 ```matlab
@@ -924,7 +924,7 @@ DNN 이 96% 바닥을 보인다(표준 RX·baseline 은 100%). SER 곡선이 단
 ### 5-12. 원본 LoRaPHY 를 돌려 대조했다
 
 NELoRa-Bench README 의 "Differences from the original code" 6번은 자기 baseline 을
-**LoRaPHY(Xia et al., ACM TOSN 2022) 구현의 포팅**이라고 스스로 밝힌다. 그래서 그 원본을
+**LoRaPHY(Xu et al., ACM TOSN 2022) 구현의 포팅**이라고 스스로 밝힌다. 그래서 그 원본을
 그대로 옮겨 **같은 held-out · 같은 잡음 규약**에서 돌렸다. `NELORA_REVIEW.md` §7 의 규칙("재구현이
 맞는지는 재구현끼리 비교해 알 수 없다 — 원본을 돌려서 대조한다")을 이번에는 우리 팔이 아니라
 **그들 baseline 에** 적용한 것이다.
@@ -1785,7 +1785,7 @@ git clone --depth 1 https://github.com/daibiaoxuwu/NeLoRa_Dataset.git
 | `nelora_split.py` | held-out 패킷 분할을 torch 없이 복원 (18패킷/1353심볼) |
 | `nelora_figs.py` | 저장된 JSON 에서 그림 1~3 생성 |
 | `nelora_mf_test.py` | D1/D2/D3 + `raw` 모드. `ideal_chirps` 사용 금지 |
-| `loraphy_orig.py` | **원본 LoRaPHY(Xia TOSN'22) 복조 경로** — 대역제한·리샘플 복원, 브릭월/FIR/fast_mode 세 판 + 자체검사 |
+| `loraphy_orig.py` | **원본 LoRaPHY(Xu TOSN'22) 복조 경로** — 대역제한·리샘플 복원, 브릭월/FIR/fast_mode 세 판 + 자체검사 |
 | `fir_taps_sweep.py` | 브릭월 대 유한 FIR (17~513탭) — §8 한계 4번을 닫은 측정 |
 | `theory_ser.py` | **이론 SER 정확식 + SNR 규약 환산** (Es/N0 ↔ in-band ↔ 전대역). 자체 대조: M=2 닫힌형태 `4e-16`, M=4/8 교대급수 `5e-16` |
 | `noise_conv.py` | **§2-1** — 네 잡음 규약(theirs / batch-amp-iid / sliding / per-symbol)을 같은 심볼·같은 격자에서. 이상 처프 팔과 실캡처 팔 둘 다 |
